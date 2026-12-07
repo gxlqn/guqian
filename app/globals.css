@@ -302,6 +302,215 @@ h1 {
   touch-action: manipulation;
 }
 
+.credit {
+  margin: 10px 0 0;
+  color: var(--text-mute);
+  font-size: 12px;
+}
+
+.credit a {
+  color: var(--text-dim);
+}
+
+/* ---------- 苏苏 3D 场景（粉色纸片场景自带一套 HUD） ---------- */
+
+.stage.susu-stage {
+  height: clamp(380px, 54vw, 560px);
+  color: #4a2230;
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    #fffdfe 0%,
+    #fdeef4 42%,
+    #f8dbe7 74%,
+    #f2cddc 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.susu-stage .susu {
+  position: absolute;
+  inset: 0;
+}
+
+.susu-stage canvas {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+.susu-stage #hud {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 206px;
+  padding: 16px 16px 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(122, 46, 74, 0.14);
+  user-select: none;
+}
+
+.susu-stage #hud .eyebrow {
+  margin: 0 0 6px;
+  color: #c0788f;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.susu-stage #hud h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #5d2436;
+}
+
+.susu-stage #hud .sub {
+  margin: 4px 0 14px;
+  color: #a86a80;
+  font-size: 11px;
+}
+
+.susu-stage .toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(180, 110, 135, 0.18);
+  font-size: 12px;
+}
+
+.susu-stage .toggles label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.susu-stage .toggles input {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  border: 1.5px solid #d99cb0;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.susu-stage .toggles input:checked {
+  border-color: #d8382c;
+  background: #d8382c;
+}
+
+.susu-stage #hud footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(180, 110, 135, 0.18);
+  color: #b08394;
+  font-size: 10px;
+}
+
+.susu-stage #loading {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  background: radial-gradient(60% 60% at 50% 45%, #fffafc 0%, #f9e4ec 100%);
+  transition: opacity 0.45s ease;
+}
+
+.susu-stage #loading.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.susu-stage #loading .bar {
+  width: 180px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(216, 56, 44, 0.12);
+  overflow: hidden;
+}
+
+.susu-stage #loading .bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 99px;
+  background: #d8382c;
+  transition: width 0.2s ease;
+}
+
+.susu-stage #loading p {
+  margin: 0;
+  color: #b08394;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.susu-stage #err {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 6;
+  max-width: 420px;
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid #f0c4c0;
+  border-radius: 12px;
+  background: #fff;
+  color: #a02b22;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  transform: translate(-50%, -50%);
+}
+
+.susu-stage #fps {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  margin: 0;
+  color: #c79aab;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+@media (max-width: 560px) {
+  .stage.susu-stage {
+    height: clamp(320px, 62vh, 460px);
+  }
+
+  .susu-stage #hud {
+    top: 12px;
+    left: 12px;
+    width: 170px;
+    padding: 12px;
+  }
+
+  .susu-stage #hud h2 {
+    font-size: 17px;
+  }
+
+  .susu-stage #hud footer {
+    display: none;
+  }
+}
+
 /* ---------- posts ---------- */
 
 .section {

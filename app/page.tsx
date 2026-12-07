@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { listPosts } from "@/lib/posts";
 import PostList from "./post-list";
-import Scene from "./scene";
+import SusuScene from "./susu-scene";
 
 export const dynamic = "force-dynamic";
 
@@ -30,9 +30,16 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="stage" aria-label="可旋转的 3D 场景">
-        <Scene />
+      <section className="stage susu-stage" aria-label="可旋转的 3D 场景">
+        <SusuScene />
       </section>
+      <p className="credit">
+        3D 模型：
+        <a href="https://sketchfab.com/3d-models/82a09cb3d14e474bbfc29dc7334eff3d">
+          涂山红红（场景）
+        </a>{" "}
+        by Risama · CC BY-NC 4.0
+      </p>
 
       <section className="section">
         <div className="section-head">
