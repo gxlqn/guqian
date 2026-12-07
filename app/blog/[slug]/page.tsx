@@ -26,12 +26,18 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
 
   return (
-    <main>
-      <p className="eyebrow">
-        <Link href="/blog">← 文章</Link>
-      </p>
-      <h1>{post.title}</h1>
-      <p className="lead">{post.created_at.slice(0, 10)}</p>
+    <main id="main" className="wrap">
+      <Link className="back" href="/blog">
+        ← 全部文章
+      </Link>
+
+      <header className="post-head">
+        <h1>{post.title}</h1>
+        <time className="meta" dateTime={post.created_at}>
+          {post.created_at.slice(0, 10)}
+        </time>
+      </header>
+
       <article className="prose">{post.body}</article>
     </main>
   );

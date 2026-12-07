@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { listPosts } from "@/lib/posts";
+import PostList from "./post-list";
 import Scene from "./scene";
 
 export const dynamic = "force-dynamic";
@@ -8,29 +9,49 @@ export default async function Home() {
   const posts = await listPosts(3);
 
   return (
-    <main>
-      <p className="eyebrow">gxlqn</p>
-      <h1>写点东西，做点东西</h1>
-      <p className="lead">Next.js + Cloudflare Workers + D1，首页是一个 WebGL 场景。</p>
-
-      <div className="stage">
-        <Scene />
-      </div>
-
-      <h2>最近</h2>
-      <ul className="posts">
-        {posts.map((post) => (
-          <li key={post.id}>
-            <Link href={`/blog/${encodeURIComponent(post.slug)}`}>{post.title}</Link>
-            <time>{post.created_at.slice(0, 10)}</time>
-          </li>
-        ))}
-      </ul>
-      {posts.length === 0 && (
+    <main id="main" className="wrap">
+      <section className="hero">
+        <p className="eyebrow">gxlqn</p>
+        <h1>
+          先写点东西
+          <br />
+          <span className="grad">再把东西做出来</span>
+        </h1>
         <p className="lead">
-          还没有文章。<Link href="/admin">去后台</Link>发第一篇。
+          Next.js 跑在 Cloudflare Workers 上，数据存 D1，首页是一个 WebGL 场景。
         </p>
-      )}
+        <div className="hero-actions">
+          <Link className="btn primary" href="/blog">
+            看文章
+          </Link>
+          <Link className="btn" href="/about">
+            关于我
+          </Link>
+        </div>
+      </section>
+
+      <section className="stage" aria-label="可旋转的 3D 场景">
+        <Scene />
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <h2>最近</h2>
+          {posts.length > 0 && (
+            <Link className="more" href="/blog">
+              全部文章 →
+            </Link>
+          )}
+        </div>
+
+        {posts.length > 0 ? (
+          <PostList posts={posts} />
+        ) : (
+          <p className="empty">
+            还没有文章。<Link href="/admin">去后台</Link>发第一篇。
+          </p>
+        )}
+      </section>
     </main>
   );
 }
