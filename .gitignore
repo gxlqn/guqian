@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.cloudflare
+.wrangler
+.env*
+*.log
+*.tsbuildinfo
+/dist/
+.vinext/
