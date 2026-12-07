@@ -8,5 +8,7 @@ out
 *.tsbuildinfo
 .dev.vars*
 .drizzle
+commitmsg.txt
+/*.html
 /dist/
 .vinext/
