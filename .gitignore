@@ -6,5 +6,7 @@ out
 .env*
 *.log
 *.tsbuildinfo
+.dev.vars*
+.drizzle
 /dist/
 .vinext/

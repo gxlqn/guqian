@@ -1,0 +1,7 @@
+feat: 文章系统与后台
+
+- /blog 列表、/blog/[slug] 详情，数据存 D1
+- /admin 后台：ADMIN_TOKEN 口令登录，可发布和删除文章
+- 首页展示最新 3 篇，新增 /about
+- 移除 notes 演示页
+- 未设置 ADMIN_TOKEN 时后台关闭，写入口不暴露

@@ -28,10 +28,41 @@ a:hover {
   text-decoration: underline;
 }
 
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.brand {
+  color: #e8e8ea;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.site-header nav a {
+  color: #9a9aa2;
+}
+
+.site-header nav a:hover {
+  color: #e8e8ea;
+  text-decoration: none;
+}
+
 main {
   max-width: 920px;
   margin: 0 auto;
-  padding: 72px 24px 96px;
+  padding: 48px 24px 96px;
 }
 
 .eyebrow {
@@ -49,6 +80,11 @@ h1 {
   letter-spacing: -0.02em;
 }
 
+h2 {
+  margin: 56px 0 4px;
+  font-size: 20px;
+}
+
 .lead {
   margin: 0 0 32px;
   color: #9a9aa2;
@@ -62,26 +98,49 @@ h1 {
   background: #0a0a0b;
 }
 
-.actions {
+.row {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  margin-top: 32px;
-  flex-wrap: wrap;
 }
 
-.actions a {
-  padding: 10px 18px;
-  border: 1px solid #2a2a30;
-  border-radius: 999px;
-  color: #e8e8ea;
+ul.posts {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  border-top: 1px solid #1e1e22;
 }
 
-.actions a:hover {
-  border-color: #7c9cff;
-  text-decoration: none;
+ul.posts li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #1e1e22;
 }
 
-input[type="text"] {
+ul.posts time,
+ul.posts span {
+  flex: none;
+  color: #6b6b73;
+  font-size: 12px;
+}
+
+.prose {
+  white-space: pre-wrap;
+  max-width: 680px;
+  color: #d5d5da;
+}
+
+.prose + * {
+  margin-top: 24px;
+}
+
+input[type="text"],
+input[type="password"],
+textarea {
   width: 100%;
   padding: 10px 14px;
   border: 1px solid #2a2a30;
@@ -91,7 +150,19 @@ input[type="text"] {
   font: inherit;
 }
 
+textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #7c9cff;
+}
+
 button {
+  justify-self: start;
   padding: 10px 18px;
   border: 1px solid #2a2a30;
   border-radius: 10px;
@@ -105,27 +176,37 @@ button:hover {
   border-color: #7c9cff;
 }
 
-ul.notes {
-  list-style: none;
-  padding: 0;
-  margin: 32px 0 0;
-  border-top: 1px solid #1e1e22;
-}
-
-ul.notes li {
-  padding: 14px 0;
-  border-bottom: 1px solid #1e1e22;
-}
-
-ul.notes time {
-  display: block;
+button.ghost {
+  padding: 4px 10px;
+  border-color: transparent;
+  background: none;
   color: #6b6b73;
-  font-size: 12px;
+  font-size: 13px;
+}
+
+button.ghost:hover {
+  color: #e8e8ea;
+  border-color: #2a2a30;
 }
 
 .stack {
   display: grid;
   gap: 12px;
-  max-width: 560px;
+  max-width: 640px;
   margin-top: 24px;
+}
+
+.error {
+  margin: 0;
+  color: #ff8a8a;
+  font-size: 14px;
+}
+
+.code {
+  padding: 12px 14px;
+  border: 1px solid #1e1e22;
+  border-radius: 10px;
+  background: #121215;
+  color: #b9b9c2;
+  overflow-x: auto;
 }
