@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { env } from "cloudflare:workers";
 import { isAdmin } from "@/lib/auth";
-import { createPost, deletePost } from "@/lib/posts";
+import { createPost, deletePost, parseTags } from "@/lib/posts";
 
 const COOKIE = "admin";
 
@@ -30,8 +30,9 @@ export async function publish(formData: FormData) {
   if (!(await isAdmin())) redirect("/admin");
   const title = String(formData.get("title") ?? "").trim().slice(0, 120);
   const body = String(formData.get("body") ?? "").trim().slice(0, 20000);
+  const tags = parseTags(String(formData.get("tags") ?? "")).slice(0, 3);
   if (!title || !body) redirect("/admin?error=empty");
-  await createPost(title, body);
+  await createPost(title, body, tags.join(","));
   redirect("/admin");
 }
 

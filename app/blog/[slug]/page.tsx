@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPost } from "@/lib/posts";
+import { getNeighbors, getPost, parseTags } from "@/lib/posts";
+import { readMinutes } from "@/lib/text";
 
 export const dynamic = "force-dynamic";
 
@@ -25,20 +26,51 @@ export default async function PostPage({ params }: Props) {
   const post = await getPost(slugOf((await params).slug));
   if (!post) notFound();
 
+  const { prev, next } = await getNeighbors(post);
+
   return (
     <main id="main" className="wrap">
       <Link className="back" href="/blog">
         ← 全部文章
       </Link>
 
-      <header className="post-head">
-        <h1>{post.title}</h1>
-        <time className="meta" dateTime={post.created_at}>
-          {post.created_at.slice(0, 10)}
-        </time>
-      </header>
+      <article className="post-page">
+        <header className="post-head">
+          <div className="post-meta">
+            {parseTags(post.tags).map((tag) => (
+              <Link key={tag} className="tag" href={`/blog?tag=${encodeURIComponent(tag)}`}>
+                {tag}
+              </Link>
+            ))}
+            <time dateTime={post.created_at}>{post.created_at.slice(0, 10)}</time>
+            <span>约 {readMinutes(post.body)} 分钟</span>
+          </div>
+          <h1>{post.title}</h1>
+        </header>
 
-      <article className="prose">{post.body}</article>
+        <div className="prose">{post.body}</div>
+      </article>
+
+      {(prev || next) && (
+        <div className="prevnext">
+          {prev ? (
+            <Link href={`/blog/${encodeURIComponent(prev.slug)}`}>
+              <span>上一篇</span>
+              <strong>{prev.title}</strong>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Link className="next" href={`/blog/${encodeURIComponent(next.slug)}`}>
+              <span>下一篇</span>
+              <strong>{next.title}</strong>
+            </Link>
+          ) : (
+            <span />
+          )}
+        </div>
+      )}
     </main>
   );
 }

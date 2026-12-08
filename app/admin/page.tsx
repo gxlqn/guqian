@@ -84,6 +84,17 @@ export default async function AdminPage({
           <input id="title" type="text" name="title" maxLength={120} required />
         </div>
         <div className="field">
+          <label htmlFor="tags">标签</label>
+          <input
+            id="tags"
+            type="text"
+            name="tags"
+            maxLength={40}
+            placeholder="生活随笔，前端图形"
+          />
+          <span className="hint">逗号分隔，最多 3 个。</span>
+        </div>
+        <div className="field">
           <label htmlFor="body">正文</label>
           <textarea id="body" name="body" maxLength={20000} required />
           <span className="hint">纯文本，空行分段。</span>

@@ -21,7 +21,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="brand">
               gxlqn
             </Link>
-            <SiteNav />
+            <div className="site-nav-wrap">
+              <SiteNav />
+              <Link href="/about" className="avatar" aria-label="关于我">
+                g
+              </Link>
+            </div>
           </div>
         </header>
 
@@ -29,8 +34,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <footer className="site-footer">
           <div className="wrap">
-            <span>© gxlqn</span>
-            <span>Next.js · Cloudflare Workers · D1</span>
+            <span>© {new Date().getFullYear()} gxlqn</span>
+            <span>
+              <a href="https://github.com/gxlqn">GitHub</a> · Next.js · Cloudflare
+              Workers · D1
+            </span>
           </div>
         </footer>
       </body>

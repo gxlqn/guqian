@@ -49,7 +49,7 @@ cloudflare.config.ts   Worker 配置与绑定
 
 ## 数据
 
-表 `posts(slug, title, body, created_at)`，第一篇文章列表被访问时自动创建。
+表 `posts(slug, title, body, tags, created_at)`，第一篇文章列表被访问时自动创建；`tags` 为逗号分隔的标签。
 正式加字段前应该换成真正的 D1 migration（现在 `lib/posts.ts` 里有 `shortcut:` 注释标记）。
 
 ## 3D 场景
